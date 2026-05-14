@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Sói Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🃏 MA SÓI ONLINE 🃏</h1>
+        
+        <div id="waitingScreen" class="screen active">
+            <div class="input-group">
+                <input type="text" id="playerName" placeholder="Nhập tên của bạn" maxlength="15">
+                <input type="text" id="roomId" placeholder="Room ID (tùy chọn)" maxlength="20">
+                <button onclick="joinRoom()">Tham gia</button>
+            </div>
+            
+            <div id="roomInfo" class="hidden">
+                <h3>Phòng: <span id="currentRoom">room1</span></h3>
+                <div id="playerList"></div>
+                <div id="readyButton" class="hidden">
+                    <button onclick="toggleReady()" id="readyBtn">Sẵn sàng</button>
+                    <button onclick="startGame()" id="startBtn" class="hidden">Bắt đầu Game</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="gameScreen" class="screen">
+            <h2>🎮 Game đã bắt đầu!</h2>
+            <p style="text-align: center; font-size: 1.2em; margin: 30px 0;">Nhìn vào màn hình cá nhân của bạn để xem vai trò...</p>
+            <div id="yourRole" class="role-card"></div>
+            <p style="text-align: center; margin-top: 40px; font-size: 1.1em;">Hãy nhớ vai trò của mình và chơi Ma Sói ngoài đời! 🎉</p>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
